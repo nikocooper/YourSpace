@@ -1,0 +1,44 @@
+[
+  {
+    "name": "smile",
+    "filename": "smile-1796167631731.png",
+    "imagePath": "/pics/smile-1796167631731.png",
+    "creator": "niko",
+    "createdAt": "2026-12-01T23:27:11.732Z"
+  },
+  {
+    "name": "scribble",
+    "filename": "scribble-1796166554904.png",
+    "imagePath": "/pics/scribble-1796166554904.png",
+    "createdAt": "2026-12-01T23:09:14.908Z",
+    "creator": "niko"
+  },
+  {
+    "name": "Duck",
+    "filename": "duck.png",
+    "imagePath": "/pics/duck.png",
+    "createdAt": "2026-11-19T05:24:22.177Z",
+    "creator": "Freddy123"
+  },
+  {
+    "name": "My First Post",
+    "filename": "myfirstpost.png",
+    "imagePath": "/pics/myfirstpost.png",
+    "createdAt": "2026-11-19T21:07:56.177Z",
+    "creator": "niko"
+  },
+  {
+    "name": "Tree",
+    "filename": "tree.png",
+    "imagePath": "/pics/tree.png",
+    "createdAt": "2026-11-20T19:05:02.177Z",
+    "creator": "niko"
+  },
+  {
+    "name": "Mountain",
+    "filename": "mountain.png",
+    "imagePath": "/pics/mountain.png",
+    "createdAt": "2026-11-21T19:22:23.177Z",
+    "creator": "Freddy123"
+  }
+]
