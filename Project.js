@@ -1,3 +1,6 @@
+/*
+  This file runs the website, serves the html files for various pages, and handles user login info.
+*/
 var express = require("express")
 var path = require("path")
 var app = express()
@@ -21,6 +24,7 @@ app.use(express.json({ limit: '20mb' }))
 
 var listUsers = []
 
+// make a list of all the users from the USERS_FILE filepath
 function readInUsers() {
     try {
         var read = fs.readFileSync(USERS_FILE, 'utf8')
@@ -34,9 +38,11 @@ function readInUsers() {
     }
 }
 
+// helper functions for validation
 function validLogin(username, password) {
     return listUsers.some(user => user.username == username && user.password == password)
 }
+
 
 function isAdmin(username) {
     return listUsers.some(user => user.username == username && user.usertype == "admin")
@@ -50,6 +56,7 @@ function requireLogin(req, res, next) {
 app.get("/style.css", (req, res) => res.sendFile(path.join(htmls, 'style.css')))
 app.get("/project_source.js", (req, res) => res.sendFile(path.join(htmls, 'project_source.js')))
 
+// Serve the website pages. Different pages are served for different user types
 app.get("/home", (req, res) => {
     var username = req.session.username
     if (username == null) res.sendFile(path.join(htmls, 'home.html'))
@@ -57,11 +64,13 @@ app.get("/home", (req, res) => {
     else res.sendFile(path.join(htmls, 'home_poster.html'))
 })
 
+//serve the posts page
 app.get("/posts", requireLogin, (req, res) => {
     if (isAdmin(req.session.username)) res.sendFile(path.join(htmls, 'posts_admin.html'))
     else res.sendFile(path.join(htmls, 'posts.html'))
 })
 
+//read in image metadata from posts.JSON
 app.get('/api/posts', requireLogin, (req, res) => {
     try {
         var posts = JSON.parse(fs.readFileSync(POSTS_FILE, 'utf8'))
@@ -73,6 +82,7 @@ app.get('/api/posts', requireLogin, (req, res) => {
     }
 })
 
+// read in image from pics directory
 app.get('/pics/:filename', requireLogin, (req, res) => {
     var filename = path.basename(req.params.filename)
     res.sendFile(path.join(PICS_DIR, filename), err => {
@@ -80,24 +90,29 @@ app.get('/pics/:filename', requireLogin, (req, res) => {
     })
 })
 
+// submits a post
 app.post('/save', requireLogin, (req, res) => {
+    // collect image from canvas and validate that it has a name
     var postName = (req.body.filename || '').trim()
     var image = req.body.image
     if (!postName || !image) return res.status(400).send('Invalid post name or image.')
-    var safeName = postName.replace(/[^a-zA-Z0-9_-]/g, '_')
+    //ensure the post is valid
+    var safeName = postName.replace(/[^a-zA-Z0-9_-]/g, '_') 
     if (!safeName) return res.status(400).send('Invalid post name.')
     if (typeof image !== 'string' || !image.startsWith('data:image/png;base64,'))
         return res.status(400).send('Expected a PNG image.')
 
-    var imageFilename = safeName + '-' + Date.now() + '.png'
+    //save image in the pics directory
+    var imageFilename = safeName + '.png'
     var imagePath = path.join(PICS_DIR, imageFilename)
     var buffer = Buffer.from(image.replace(/^data:image\/png;base64,/, ''), 'base64')
-
+    // save image asynchronously
     fs.writeFile(imagePath, buffer, err => {
         if (err) {
             console.error(err)
             return res.status(500).send('Error saving image.')
         }
+        // save metadata in posts.JSON
         var newPost = {
             name: postName,
             filename: imageFilename,
@@ -120,6 +135,7 @@ app.post('/save', requireLogin, (req, res) => {
     })
 })
 
+// serve the create user page
 app.get("/create", (req, res) => res.sendFile(path.join(htmls, "create.html")))
 app.post("/create_user_action", express.urlencoded({ extended: false }), (req, res) => {
     var hash = crypto.createHash('sha256')
@@ -131,6 +147,7 @@ app.post("/create_user_action", express.urlencoded({ extended: false }), (req, r
     res.sendFile(path.join(htmls, "creation_action.html"))
 })
 
+//serves the login page
 app.get("/login", (req, res) => res.sendFile(path.join(htmls, "login.html")))
 app.post("/lgn_action", express.urlencoded({ extended: false }), (req, res) => {
     var hash = crypto.createHash('sha256')
@@ -142,7 +159,6 @@ app.post("/lgn_action", express.urlencoded({ extended: false }), (req, res) => {
 })
 
 app.get("/search", (req, res) => res.sendFile(path.join(htmls, "search.html")))
-app.get('/logout', (req, res) => req.session.destroy(() => res.redirect('/home')))
 
 app.listen(8080, () => {
     console.log("server started...")
