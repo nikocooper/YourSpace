@@ -1,7 +1,7 @@
 This is a website where you can post some original drawings. The website is served with express and express-session, 
 both of which can be installed with
 <br><br>
-**npm express express-session**.
+**npm install express express-session**.
 <br><br>
 in the root directory. The website uses Node.js. Run it with 
 <br><br>**node Project.js**<br><br>and the website will be served at <br><br>*http://localhost:8080*
