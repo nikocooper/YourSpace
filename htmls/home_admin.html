@@ -18,6 +18,28 @@
         <div>Here are some recent posts:</div>
         <div id="posts"></div>
         <script>
+            function divRemove(timestamp,filename,elem){
+                fetch('/removePost',{
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        createdAt: timestamp,
+                        filename: filename
+                    })
+                })
+                .then(function(response){
+                    if (!response.ok){
+                        throw new Error("could not delete")
+                    }
+                    return response.json()
+                })
+                .then(function(data){
+                    elem.remove()
+                })
+                .catch(function(err){
+                    console.log(err)
+                })
+            }
             async function loadPosts() {
                 const gallery = document.getElementById('posts');
                 try {
@@ -46,9 +68,17 @@
                         name.textContent = post.name;
                         const date = document.createElement('p');
                         date.textContent = new Date(post.createdAt).toLocaleString();
+                        //want to add a removal button!
+                        const button = document.createElement('button')
+                        button.innerText = "remove"
+                        button.onclick = function(){
+                            divRemove(post.createdAt,post.filename,postDiv)
+                        }
+                        //
                         postDiv.appendChild(img);
                         postDiv.appendChild(name);
                         postDiv.appendChild(date);
+                        postDiv.appendChild(button);
                         gallery.appendChild(postDiv);
                     });
                 } catch (error) {

@@ -158,6 +158,29 @@ app.post("/lgn_action", express.urlencoded({ extended: false }), (req, res) => {
     } else res.sendFile(path.join(htmls, "failed_login_action.html"))
 })
 
+app.post("/removePost", express.json(), (req,res) => {
+    // goes through JSON file, parses objects, iterates and removes the desired post metadat
+    var data = fs.readFileSync("posts.json","utf8")
+    var posts = JSON.parse(data)
+    for (var i = 0; i < posts.length; i++){
+        if (posts[i].createdAt == req.body.createdAt){
+            posts.splice(i,1)
+            break
+        }
+    }
+    // writes back the objects into the JSON file
+    fs.writeFileSync("posts.json",JSON.stringify(posts,null,2),"utf8")
+    var imgPath = path.join(__dirname,"pics",req.body.filename)
+    // removes png from pic directory
+    fs.unlink(imgPath, function(err){
+        if (err){
+            console.log(err)
+            res.json({success:false})
+        }
+    res.json({success:true})
+    })
+})
+
 app.get("/search", (req, res) => res.sendFile(path.join(htmls, "search.html")))
 
 app.listen(8080, () => {
