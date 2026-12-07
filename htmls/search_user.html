@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <script src="project_source.js"></script>
+    </head>
+    <body onload="setSearchBar()">
+        <header>
+            <h1>Scribble</h1>
+        </header>
+        <nav>
+            <a href="/home">Home</a>
+            <a href="/create">Create User</a>
+            <a href="/login">Login</a>
+            <a href="/posts">Post</a>
+            <br><br>
+            <form action="/search" method="get" id="searchbar">
+                <label>Search by: </label>
+                <input type="radio" name="searchby" value="username"  checked>Creator 
+                <input type="radio" name="searchby" value="postname">Post Name
+                <br>
+                <input type="search" name="search">
+                <input type='submit' value="Search">
+            </form>
+        </nav>
+        <h1>This is Search by User!</h1>
+        <div id="posts"></div>
+        <footer>
+            &copy; Copyright Scribbles
+        </footer>
+        <script>
+            async function getSearchTerm(){
+                const response = await fetch('/searchterm');
+                if (!response.ok) throw new Error('Could not retrieve posts.');
+                return await response.text();
+            }
+
+            async function loadPosts() {
+                const gallery = document.getElementById('posts');
+                try {
+                    const response = await fetch('/api/posts');
+                    if (!response.ok) throw new Error('Could not retrieve posts.');
+                    const posts = await response.json();
+                    gallery.innerHTML = '';
+                    
+                    if (posts.length === 0) {
+                        gallery.textContent = 'No posts yet!';
+                        return;
+                    }
+
+                    var usersearch = await getSearchTerm()
+
+                    console.log(usersearch)
+
+                    const userposts = searchByUserName(usersearch, posts)
+
+                    userposts.forEach(post => {   
+                        const postDiv = document.createElement('div');
+                        postDiv.style.margin = '20px';
+                        postDiv.style.display = 'inline-block';
+                        postDiv.style.verticalAlign = 'top';
+                        const img = document.createElement('img');
+                        img.src = post.imagePath;
+                        img.alt = post.name;
+                        img.style.width = '200px';
+                        img.style.display = 'block';
+                        const creator = document.createElement('p');
+                        creator.textContent = 'Posted by: ' + (post.creator || 'Unknown');
+                        postDiv.appendChild(creator);
+                        const name = document.createElement('h3');
+                        name.textContent = post.name;
+                        const date = document.createElement('p');
+                        date.textContent = new Date(post.createdAt).toLocaleString();
+                        postDiv.appendChild(img);
+                        postDiv.appendChild(name);
+                        postDiv.appendChild(date);
+                        gallery.appendChild(postDiv);
+                    
+                    });
+                } catch (error) {
+                    console.error('Error loading posts:', error);
+                    gallery.textContent = 'Could not load posts.';
+                }
+            }
+
+            function searchByUserName(username, postData){
+                var usersPostData = [];
+                for(var i = 0; i < postData.length; i++){
+                    var currentPost = postData[i]
+                    var postCreator = currentPost.creator
+                    if(postCreator.toLowerCase().includes(username.toLowerCase())){
+                        usersPostData.push(currentPost)
+                    }
+                }
+                return usersPostData
+            }
+
+            async function setSearchBar(){
+                var searchBar = document.getElementsByName("search")[0]
+                var searchterm = await getSearchTerm()
+                searchBar.value = searchterm
+            }
+
+            loadPosts();
+        </script>
+    </body>
+</html>
