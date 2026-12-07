@@ -1,19 +1,33 @@
 header{
+    position:sticky;
     text-align: center;
-    background-color: blue;
-    color: white;
-    padding: 20px
+    background-color: orange;
+    color: brown;
+    padding: 20px;
+    border-radius: 10px;
 }
 h1{
     margin:0
 }
 body{
-    margin: 0
+    margin: 0;
+    background-color: lightseagreen;
 }
 nav{
+    position:sticky;
     text-align: center;
-    padding: 15px
+    top:0;
+    padding: 15px;
+    background-color: lightseagreen;
 }
+#searchbar{
+    position: relative;
+}
+
+.search{
+    background-color: blueviolet;
+}
+
 a{
     background-color: white;
     color: black;
@@ -30,10 +44,24 @@ div{
     padding: 10px
 }
 footer{
+    position:fixed;
+    bottom:0;
+    width:100%;
     text-align: center;
-    background-color: blue;
-    color: white;
+    background-color: brown;
+    color: orange;
     padding-top: 10px;
     padding-bottom: 10px;
-    margin-top: 10px
+    margin-top: 10px;
+    
+
 }
+
+img{
+    background-color: white;
+}
+
+canvas{
+    background-color: white;
+}
+

@@ -6,6 +6,7 @@ var path = require("path")
 var app = express()
 var crypto = require("crypto")
 var fs = require("fs")
+var url = require('url')
 
 var session = require('express-session')
 app.use(session({
@@ -181,7 +182,26 @@ app.post("/removePost", express.json(), (req,res) => {
     })
 })
 
-app.get("/search", (req, res) => res.sendFile(path.join(htmls, "search.html")))
+app.get("/search", (req, res) => {
+    var parsedURL = url.parse(req.url, true)
+    var query = parsedURL.query
+
+    if(query.searchby == 'username'){
+        var usersearch = query.search
+        req.session.searchterm = usersearch
+        res.sendFile(path.join(htmls, "search_user.html"))
+    }else{
+        var postsearch = query.search
+        req.session.searchterm = postsearch
+        res.sendFile(path.join(htmls, "search_postname.html"))
+    }
+
+})
+
+app.get("/searchterm", (req, res) =>{
+    const searchterm = req.session.searchterm
+    res.send(searchterm)
+})
 
 app.listen(8080, () => {
     console.log("server started...")
