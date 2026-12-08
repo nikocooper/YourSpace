@@ -58,7 +58,7 @@ app.get("/style.css", (req, res) => res.sendFile(path.join(htmls, 'style.css')))
 app.get("/project_source.js", (req, res) => res.sendFile(path.join(htmls, 'project_source.js')))
 
 // Serve the website pages. Different pages are served for different user types
-app.get("/home", (req, res) => {
+app.get(["/", "/home"], (req, res) => {
     var username = req.session.username
     if (username == null) res.sendFile(path.join(htmls, 'home.html'))
     else if (isAdmin(username)) res.sendFile(path.join(htmls, 'home_admin.html'))
