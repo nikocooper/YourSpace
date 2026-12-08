@@ -20,8 +20,8 @@
         <label for="filename">File name:</label>
         <input type="text" id="filename" placeholder="Enter file name">
         <button type="button" onclick="clearC()">Clear</button>
-        <button type="button" onclick="saveC()">Save</button><br>
-
+        <button type="button" onclick="saveC()">Save</button>
+        <br>
         <label for="color">Color</label>
         <input type="color" id="color"><br>
         <label for="size">Brush Size</label>
@@ -36,7 +36,9 @@
         <canvas id="canv" width="600" height="600" style="border: 2px solid black;"></canvas><br>
         <br>
         <br>
+        
         </div>
+
         <script>
             async function saveC() {
                 const canvas = document.getElementById('canv');
