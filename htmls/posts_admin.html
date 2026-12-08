@@ -13,8 +13,15 @@
             <a href="/create">Create User</a>
             <a href="/login">Login</a>
         </nav>
-        <h1>Posts</h1>
+        <h1>Post something here!</h1>
+        <div>
         <p>Draw your stuff here:</p>
+
+        <label for="filename">File name:</label>
+        <input type="text" id="filename" placeholder="Enter file name">
+        <button type="button" onclick="clearC()">Clear</button>
+        <button type="button" onclick="saveC()">Save</button>
+
         <label for="color">Color</label>
         <input type="color" id="color"><br>
         <label for="size">Brush Size</label>
@@ -27,10 +34,11 @@
         <input type="radio" id="triangle" name="shape" value="triangle">
         <label for="triangle">Triangle</label><br>
         <canvas id="canv" width="600" height="600" style="border: 2px solid black;"></canvas><br>
-        <label for="filename">File name:</label>
-        <input type="text" id="filename" placeholder="Enter file name">
-        <button type="button" onclick="clearC()">Clear</button>
-        <button type="button" onclick="saveC()">Save</button>
+        <br>
+        <br>
+        
+        </div>
+
         <script>
             async function saveC() {
                 const canvas = document.getElementById('canv');
